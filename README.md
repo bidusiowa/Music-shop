@@ -1,69 +1,69 @@
-# Chinook Music Store – analiza danych sprzedażowych SQL
+# Chinook Music Store – SQL Sales Data Analysis
 
-## Opis projektu
+## Project Description
 
-Projekt przedstawia analizę danych sprzedażowych sklepu muzycznego Chinook z wykorzystaniem języka SQL i bazy danych SQLite. Analiza została wykonana w środowisku Jupyter Notebook. Jej celem jest poznanie wyników sprzedaży, zachowań klientów, popularności produktów oraz różnic między rynkami i pracownikami.
+This project presents an analysis of sales data from the Chinook music store using SQL and an SQLite database. The analysis was carried out in a Jupyter Notebook environment. Its goal is to explore sales results, customer behavior, product popularity, and differences between markets and employees.
 
-Notebook zawiera zapytania SQL wraz z opisem wyników i krótkimi wnioskami biznesowymi. Projekt pokazuje, jak wykorzystać relacyjną bazę danych do odpowiadania na praktyczne pytania analityczne.
+The notebook contains SQL queries together with a description of the results and brief business conclusions. The project shows how a relational database can be used to answer practical analytical questions.
 
-## Cele analizy
+## Analysis Goals
 
-- wskazanie krajów i miast generujących najwyższą wartość sprzedaży;
-- określenie najpopularniejszych gatunków muzycznych w USA i poszczególnych stanach;
-- porównanie sprzedaży artystów oraz formatów audio;
-- analiza wyników pracowników obsługujących klientów;
-- identyfikacja klientów o najwyższej łącznej wartości zakupów;
-- analiza miesięcznych wyników sprzedaży;
-- wskazanie utworów, które nie zostały zakupione.
+- identify the countries and cities generating the highest sales value;
+- determine the most popular music genres in the USA and in individual states;
+- compare sales by artist and by audio format;
+- analyze the performance of employees serving customers;
+- identify customers with the highest total purchase value;
+- analyze monthly sales results;
+- identify tracks that have not been purchased.
 
-## Zakres analizy
+## Scope of the Analysis
 
-W notebooku przygotowano zapytania dotyczące następujących zagadnień:
+The notebook includes queries covering the following topics:
 
-1. **Sprzedaż według krajów** – suma wartości faktur w podziale na kraj rozliczeniowy.
-2. **Popularność gatunków w USA** – liczba sprzedanych utworów i wartość sprzedaży według gatunku.
-3. **Wyniki pracowników** – liczba obsłużonych faktur i łączna wartość sprzedaży przypisana do klientów danego pracownika.
-4. **Najbardziej wartościowi klienci** – liczba zamówień i łączna kwota zakupów.
-5. **Formaty audio** – liczba sprzedanych utworów i wartość sprzedaży według formatu.
-6. **Sprzedaż artystów** – liczba sprzedanych utworów i wartość sprzedaży w podziale na artystów.
-7. **Najpopularniejsze gatunki w stanach USA** – wykorzystanie funkcji okienkowej `ROW_NUMBER()`.
-8. **Najpopularniejsi artyści w stanach USA** – wykorzystanie funkcji okienkowej `RANK()`, która pozwala uwzględnić remisy.
-9. **Porównanie pracowników nr 3 i 5** – analiza sprzedaży, liczby klientów, gatunków i obsługiwanych lokalizacji.
-10. **Sprzedaż w ujęciu miesięcznym** – liczba zamówień, łączna sprzedaż i średnia wartość zamówienia.
-11. **Utwory bez sprzedaży** – identyfikacja pozycji katalogu, które nie pojawiły się na fakturach.
-12. **Sprzedaż według miast** – ranking miast na podstawie wartości faktur.
-13. **Klient z najwyższą wartością zakupów** – identyfikacja klienta generującego najwyższy łączny przychód.
+1. **Sales by country** – total invoice value by billing country.
+2. **Genre popularity in the USA** – number of tracks sold and sales value by genre.
+3. **Employee performance** – number of invoices handled and total sales value assigned to a given employee's customers.
+4. **Most valuable customers** – number of orders and total purchase amount.
+5. **Audio formats** – number of tracks sold and sales value by format.
+6. **Artist sales** – number of tracks sold and sales value by artist.
+7. **Most popular genres in US states** – use of the `ROW_NUMBER()` window function.
+8. **Most popular artists in US states** – use of the `RANK()` window function, which allows ties to be taken into account.
+9. **Comparison of employees no. 3 and no. 5** – analysis of sales, number of customers, genres, and locations served.
+10. **Monthly sales** – number of orders, total sales, and average order value.
+11. **Tracks with no sales** – identification of catalog items that do not appear on any invoice.
+12. **Sales by city** – city ranking based on invoice value.
+13. **Customer with the highest purchase value** – identification of the customer generating the highest total revenue.
 
-## Najważniejsze obserwacje
+## Key Findings
 
-Na podstawie wyników i komentarzy zawartych w notebooku:
+Based on the results and comments contained in the notebook:
 
-- **Praga** uzyskała najwyższą łączną wartość sprzedaży spośród analizowanych miast.
-- **Helena Holy** jest klientką o najwyższej łącznej wartości zakupów.
-- **Styczeń 2010** był najlepszym miesiącem pod względem całkowitej sprzedaży: 7 zamówień o łącznej wartości **52,62 USD**.
-- **1519 utworów**, czyli **43,36% katalogu**, nie zostało zakupionych.
-- **IRON MAIDEN** znalazł się na pierwszym miejscu w rankingu popularności artystów w trzech stanach USA.
-- W porównaniu pracowników nr 3 i 5 **Steve Johnson** osiągnął wyższe wyniki sprzedażowe niż **Jane Peacock**; wśród analizowanych gatunków dominował Rock.
+- **Prague** achieved the highest total sales value among the analyzed cities.
+- **Helena Holy** is the customer with the highest total purchase value.
+- **January 2010** was the best month in terms of total sales: 7 orders with a total value of **USD 52.62**.
+- **1519 tracks**, i.e. **43.36% of the catalog**, have not been purchased.
+- **IRON MAIDEN** ranked first in artist popularity in three US states.
+- In the comparison of employees no. 3 and no. 5, **Steve Johnson** achieved higher sales results than **Jane Peacock**; Rock dominated among the analyzed genres.
 
-Wyniki te odnoszą się do danych i sposobu agregacji zastosowanego w notebooku.
+These results refer to the data and the aggregation method used in the notebook.
 
-## Stack technologiczny
+## Technology Stack
 
-| Technologia / narzędzie | Zastosowanie |
+| Technology / Tool | Purpose |
 |---|---|
-| **Python** | środowisko uruchomieniowe notebooka i obsługa narzędzi analitycznych |
-| **Jupyter Notebook / JupyterLab** | interaktywne środowisko pracy z kodem, zapytaniami i opisem wyników |
-| **SQL** | filtrowanie, łączenie, grupowanie i agregowanie danych |
-| **SQLite** | relacyjna baza danych Chinook |
-| **JupySQL** | wykonywanie zapytań SQL bezpośrednio w komórkach notebooka |
-| **SQLAlchemy** | warstwa połączenia z bazą danych |
-| **pandas** | biblioteka analityczna zainstalowana w środowisku projektu |
+| **Python** | notebook runtime and support for analytical tools |
+| **Jupyter Notebook / JupyterLab** | interactive environment for working with code, queries, and result descriptions |
+| **SQL** | filtering, joining, grouping, and aggregating data |
+| **SQLite** | Chinook relational database |
+| **JupySQL** | running SQL queries directly in notebook cells |
+| **SQLAlchemy** | database connection layer |
+| **pandas** | analytical library installed in the project environment |
 
-## Baza danych
+## Database
 
-Projekt wykorzystuje przykładową bazę **Chinook**, przedstawiającą działalność cyfrowego sklepu muzycznego. Zawiera ona m.in. informacje o klientach, pracownikach, fakturach, pozycjach faktur, utworach, albumach, artystach, gatunkach i formatach multimedialnych.
+The project uses the sample **Chinook** database, which represents the operations of a digital music store. It contains, among other things, information about customers, employees, invoices, invoice items, tracks, albums, artists, genres, and media types.
 
-W analizie wykorzystywane są m.in. tabele:
+The analysis uses the following tables, among others:
 
 - `customers`
 - `employees`
@@ -75,31 +75,31 @@ W analizie wykorzystywane są m.in. tabele:
 - `genres`
 - `media_types`
 
-## Uruchomienie projektu
+## Running the Project
 
-1. Sklonuj repozytorium lub pobierz pliki projektu.
-2. Zainstaluj wymagane pakiety:
+1. Clone the repository or download the project files.
+2. Install the required packages:
 
    ```bash
    pip install jupyter jupysql sqlalchemy pandas
    ```
 
-3. Umieść plik bazy danych Chinook (`chinook.db`) w wybranej lokalizacji.
-4. Otwórz notebook `Chinook project.ipynb` w Jupyter Notebook lub JupyterLab.
-5. W pierwszych komórkach notebooka załaduj rozszerzenie SQL i ustaw połączenie z bazą danych. Dostosuj ścieżkę do własnej lokalizacji pliku:
+3. Place the Chinook database file (`chinook.db`) in a location of your choice.
+4. Open the notebook `Chinook project.ipynb` in Jupyter Notebook or JupyterLab.
+5. In the first cells of the notebook, load the SQL extension and set up the database connection. Adjust the path to your own file location:
 
    ```python
    %load_ext sql
-   %sql sqlite:///sciezka/do/chinook.db
+   %sql sqlite:///path/to/chinook.db
    ```
 
-6. Uruchamiaj komórki kolejno, od góry do dołu.
+6. Run the cells one by one, from top to bottom.
 
-> **Ważne:** ścieżka do bazy danych zapisana w notebooku może być lokalną ścieżką z komputera autora. Przed udostępnieniem projektu należy zastąpić ją ścieżką względną lub instrukcją konfiguracji odpowiednią dla użytkownika repozytorium. Sam plik bazy danych nie musi być dołączany do repozytorium — jeśli go nie udostępniasz, opisz, skąd go pobrać.
+> **Important:** the database path saved in the notebook may be a local path from the author's computer. Before sharing the project, replace it with a relative path or a setup instruction suitable for the repository user. The database file itself does not have to be included in the repository — if you do not share it, describe where it can be downloaded from.
 
-## Struktura repozytorium
+## Repository Structure
 
-Przykładowa struktura:
+Example structure:
 
 ```text
 chinook-sql-analysis/
@@ -107,29 +107,29 @@ chinook-sql-analysis/
 ├── Chinook project.ipynb
 ├── README.md
 └── data/
-    └── chinook.db        # opcjonalnie, jeśli możesz udostępnić bazę
+    └── chinook.db        # optional, if you can share the database
 ```
 
-## Umiejętności zaprezentowane w projekcie
+## Skills Demonstrated in the Project
 
-- pisanie zapytań SQL do analizy danych;
-- łączenie tabel z użyciem `JOIN`;
-- agregowanie danych przy użyciu `GROUP BY` i funkcji takich jak `SUM()`, `COUNT()` oraz `AVG()`;
-- filtrowanie danych z użyciem `WHERE`;
-- sortowanie i ograniczanie wyników;
-- korzystanie z podzapytań i wyrażeń CTE (`WITH`);
-- stosowanie funkcji okienkowych `ROW_NUMBER()` i `RANK()`;
-- formułowanie wniosków biznesowych na podstawie wyników zapytań;
-- dokumentowanie analizy w Jupyter Notebook.
+- writing SQL queries for data analysis;
+- joining tables using `JOIN`;
+- aggregating data using `GROUP BY` and functions such as `SUM()`, `COUNT()`, and `AVG()`;
+- filtering data using `WHERE`;
+- sorting and limiting results;
+- using subqueries and common table expressions (CTE, `WITH`);
+- using the window functions `ROW_NUMBER()` and `RANK()`;
+- drawing business conclusions from query results;
+- documenting analysis in a Jupyter Notebook.
 
-## Ograniczenia i uwagi interpretacyjne
+## Limitations and Interpretation Notes
 
-- Wskaźniki sprzedaży pracowników opisują wartość faktur i liczbę transakcji przypisanych do klientów, a nie pełną efektywność pracy.
-- Ranking artystów oparty na liczbie sprzedanych utworów nie jest tym samym co ranking według przychodu.
-- `ROW_NUMBER()` wybiera jeden rekord na pozycję rankingu, natomiast `RANK()` może przypisać tę samą pozycję kilku rekordom w przypadku remisu.
-- Sprzedaż według miasta i kraju opiera się na danych rozliczeniowych z faktur (`BillingCity`, `BillingCountry`).
-- Wnioski dotyczą konkretnego zbioru danych Chinook i nie powinny być traktowane jako opis rzeczywistego rynku muzycznego.
+- Employee sales indicators describe the value of invoices and the number of transactions assigned to customers, not the full effectiveness of an employee's work.
+- An artist ranking based on the number of tracks sold is not the same as a ranking by revenue.
+- `ROW_NUMBER()` selects one record per ranking position, while `RANK()` may assign the same position to several records in the event of a tie.
+- Sales by city and country are based on the billing data from invoices (`BillingCity`, `BillingCountry`).
+- The conclusions apply to the specific Chinook dataset and should not be treated as a description of the real music market.
 
-## Status projektu
+## Project Status
 
-Projekt analityczny / portfolio – eksploracja danych sprzedażowych z wykorzystaniem SQL i SQLite.
+Analytical / portfolio project – exploration of sales data using SQL and SQLite.
